@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dist-wal-log"
+version = "0.1.0"
+description = "Segmented WAL with CRC recovery."
+readme = "README.md"
+keywords = ["python", "distributed-systems", "write-ahead-log", "durability", "crc32", "crash-recovery", "storage"]
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Mohamed Ali" }]
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.7",
+]
+
+[project.scripts]
+dist-wal-log = "dist_wal_log.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dist_wal_log"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
